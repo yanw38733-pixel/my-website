@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的 AI 工具箱</title>
+<meta name="description" content="按用途探索 AI 对话、绘画、视频、编程、自动化工具和 GitHub 开源项目。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%235c4aee' rx='12'/%3E%3Cpath fill='white' d='M20 4Q22 18 36 20Q22 22 20 36Q18 22 4 20Q18 18 20 4'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#f8f9fc;--sheet:#fff;--ink:#171b32;--soft:#586078;--stroke:#e5e7ef;--accent:#5844de;--wash:#eeedff;--a:#eeedff;--b:#e0e8ff;--c:#e2f3ff}
+:root.dark{color-scheme:dark;--bg:#10121c;--sheet:#1b1e2c;--ink:#f6f7ff;--soft:#b0b8d0;--stroke:#30364c;--accent:#aea6ff;--wash:#38355c;--a:#2b284f;--b:#212e55;--c:#1b3951}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0;min-width:0}
+button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{display:inline-flex;align-items:center;justify-content:center}
+svg{display:block;flex-shrink:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1184px,91%);margin-inline:auto}
+.line{display:flex;align-items:center}
+header{background:var(--sheet);border-bottom:1px solid var(--stroke)}
+header .wrap{height:74px;justify-content:space-between}
+.mark{gap:11px;font-weight:750;font-size:21px;letter-spacing:-.04em}
+.brand{width:39px;height:39px}
+.actions{gap:20px}
+.source{gap:8px;font-size:14px;font-weight:550}
+.actions i{height:20px;width:1px;background:var(--stroke)}
+#mode{width:36px;height:36px;border:1px solid var(--stroke);border-radius:50%}
+.source:hover,#mode:hover{color:var(--accent)}
+.hero{position:relative;isolation:isolate;background:radial-gradient(circle at 78% 105%,#b299ff77,transparent 31%),linear-gradient(104deg,var(--a),var(--b) 63%,var(--c));margin-top:28px;border-radius:24px;overflow:hidden;padding:42px 4.1% 44px}
+.art{position:absolute;right:0;top:0;width:46%;height:100%;z-index:-1;pointer-events:none}
+h1{margin:0;font-size:clamp(32px,3.2vw,46px);line-height:1.26;letter-spacing:-.045em;font-weight:780}
+h1 span{color:var(--accent)}
+.lead{margin:10px 0 23px;color:var(--soft);font-size:15px;letter-spacing:.025em}
+.query{background:var(--sheet);border:1px solid #9990eb40;border-radius:15px;box-shadow:0 6px 23px #5844de10,0 2px 5px #5b49920a;height:58px;width:54%;padding:0 15px 0 19px;gap:12px;color:var(--soft)}
+.query:focus-within{box-shadow:0 0 0 3px #7761ff22;border-color:var(--accent)}
+.query input{color:var(--ink);flex:1;width:80%;height:90%;font-size:16px;outline:0}
+.query input::-webkit-search-cancel-button{display:none}
+.query input::placeholder{color:var(--soft);opacity:.78}
+kbd{display:inline-grid;place-items:center;font:14px/1 system-ui;border-radius:6px;width:26px;height:26px;border:1px solid var(--stroke);background:var(--bg)}
+#clear{width:34px;height:34px;border-radius:50%}
+#clear:hover{background:var(--wash);color:var(--accent)}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 29px}
+nav button{border:1px solid var(--stroke);border-radius:100px;padding:0 18px;gap:8px;height:41px;font-size:14px;font-weight:540;white-space:nowrap;background:var(--sheet);transition:background .16s,color .15s}
+nav button:hover{color:var(--accent);border-color:var(--accent)}
+nav [aria-pressed="true"],nav [aria-pressed="true"]:hover{background:#604be5;color:white;border-color:#604be5;box-shadow:0 3px 8px #604be526}
+.heading{justify-content:space-between;gap:8px;margin:0 0 16px}
+h2{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.3;gap:10px;margin:0}
+#amount{font-size:13px;font-weight:600;letter-spacing:0;color:var(--soft);background:var(--stroke);border-radius:7px;padding:3px 8px}
+.view{padding:3px;gap:2px;border-radius:11px;background:var(--stroke)}
+.view button{width:35px;height:29px;color:var(--soft);border-radius:8px}
+.view [aria-pressed="true"]{background:var(--sheet);color:var(--accent)}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{position:relative;display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:16px 13px;padding:22px 21px 20px;border-radius:17px;border:1px solid var(--stroke);background:var(--sheet);box-shadow:0 2px 4px #18234403;transition:transform .18s,border-color .18s,box-shadow .18s}
+.logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #1926370d}
+.logo svg{width:100%}
+.card h3{font-size:17px;line-height:1.3;margin:0 0 3px;letter-spacing:-.02em;font-weight:680}
+.tag{display:block;font-size:12px;color:var(--soft)}
+.open{align-self:start;margin-top:2px;color:#8d96ab;transition:color .15s}
+.card p{grid-column:1/-1;font-size:14px;color:var(--soft);margin:0;line-height:1.6;text-wrap:balance}
+.tools.list{grid-template-columns:1fr;gap:10px}
+.list .card{padding:14px 21px;grid-template-columns:46px minmax(155px,22%) 1fr auto}
+.list p{grid-area:1/3}
+.list .open{align-self:center}
+@media(hover:hover){.card:hover{border-color:#a69afa;transform:translateY(-3px);box-shadow:0 8px 24px #4e44a216}.card:hover .open{color:var(--accent)}}
+#empty{text-align:center;padding:50px 16px;border-radius:20px;background:var(--sheet);border:1px dashed var(--stroke)}
+#empty h3{margin:0 0 6px;font-size:18px}
+#empty p{margin:0;color:var(--soft)}
+#empty button{margin-top:20px;padding:10px 19px;color:#fff;background:#604be5;border-radius:10px;font-size:14px}
+footer{margin-top:40px;padding:24px 0 34px;justify-content:space-between;font-size:13px;color:var(--soft);border-top:1px solid var(--stroke)}
+footer a:hover{color:var(--accent)}
+@media(max-width:1170px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{padding-inline:14px}nav{gap:8px}.card{padding:19px}}
+@media(max-width:950px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{font-size:13px;gap:6px;padding-inline:11px}.hero{padding-block:33px}.art{width:45%}.query{width:60%}nav svg{width:15px}nav{gap:7px}.list .card{grid-template-columns:46px 160px 1fr auto}}
+@media(max-width:840px){nav{margin-block:21px}nav button{padding-inline:13px}.hero{padding:30px}.art{right:-3%;width:47%}.lead{font-size:14px}.query{width:62%;height:52px}nav svg{display:none}.card{gap:12px}header .wrap{height:66px}.actions{gap:12px}}
+@media(max-width:680px){.wrap{width:calc(100% - 32px)}.mark{font-size:18px;gap:8px}.brand{width:33px;height:33px}header .wrap{height:62px}.actions{gap:13px}.source span,.actions i,kbd{display:none}#mode{width:34px;height:34px}.hero{padding:26px 20px 20px;margin-top:18px;border-radius:18px}.art{width:175px;height:107px;right:-27px;top:0}.lead{font-size:13px;margin:7px 0 18px}.query{width:100%;height:50px;padding-inline:14px 8px;gap:9px;border-radius:12px}.query input{font-size:16px}.query input::placeholder{font-size:14px}.query>svg{width:20px}h1{font-size:clamp(22px,5.8vw,30px)}nav{display:grid;grid-template-columns:repeat(4,auto);gap:8px 6px;margin:18px 0 20px}nav button{padding:0 4px;height:36px;font-size:13px}nav button:last-child{grid-column:span 2}.heading{margin-bottom:12px}h2{font-size:18px}.tools{gap:11px}.card{grid-template-columns:1fr auto;padding:15px;gap:10px 0;border-radius:15px;align-items:start;grid-template-rows:auto auto 1fr}.name{grid-area:2/1/3/3}.logo{width:39px;height:39px;border-radius:11px}.open{grid-area:1/2;place-self:start end}.open svg{width:17px}.card h3{font-size:16px;margin:0}.card p{font-size:13px;line-height:1.55}.tag{display:none}.list .card{grid-template-columns:39px 1fr 18px;grid-template-rows:auto auto;padding:15px;gap:3px 12px}.list .logo{grid-row:1/3;align-self:center}.list .name{grid-area:1/2}.list p{grid-area:2/2}.list .open{grid-area:1/3/3/4}footer{margin-top:28px}}
+@media(max-width:410px){.art{width:147px;height:92px;right:-27px;top:2px}.hero{padding-inline:16px}.lead{font-size:12px}nav button{font-size:12px}.card{padding:13px}.card h3{font-size:15px}.mark{font-size:17px}}
+@media(max-width:360px){.art{display:none}.wrap{width:calc(100% - 24px)}.card{padding:11px}.tools{gap:8px}.card h3{font-size:14px}nav{grid-template-columns:auto auto auto}nav button:last-child{grid-column:span 3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap line">
+<a class="line mark" href="./" aria-label="我的 AI 工具箱首页">
+<svg class="brand" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 25 20 35 38 25V30L20 40 2 30Z" fill="#9c8bff"/><path d="M2 18 20 28 38 18V23L20 33 2 23Z" fill="#8068f8"/><path d="M2 11Q2 9 5 8L17 1Q20-1 23 1L35 8Q38 9 38 11V15L20 26 2 15Z" fill="#5e45e6"/><path d="M20 4Q21 10 31 11Q21 12 20 19Q19 10 9 11Q19 10 20 4" fill="#fff"/></svg>
+我的 AI 工具箱</a>
+<div class="line actions">
+<a class="line source" aria-label="在新标签页查看 GitHub 项目" href="https://github.com/yanw38733-pixel/my-website" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1a2.6 2.6 0 0 1 .8-1.5c-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.1 0 0 1-.3 3.3 1a11 11 0 0 1 5.9 0c2.2-1.4 3.2-1 3.2-1 .7 1.6.3 2.8.1 3.1.8.9 1.3 2 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.3.8 1 .8 2.1v3.4c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg><span>GitHub 项目</span></a>
+<i></i><button id="mode" aria-label="切换到深色模式"></button>
+</div></div></header>
+<main class="wrap">
+<section class="hero" aria-label="搜索工具">
+<svg class="art" viewBox="0 0 508 248" aria-hidden="true">
+<defs>
+<linearGradient id="front" x2=".76" y2="1"><stop stop-color="#aca3ff"/><stop offset=".56" stop-color="#8668ff"/><stop offset="1" stop-color="#5337d0"/></linearGradient>
+<linearGradient id="side" x2="1" y2=".8"><stop stop-color="#5746d7"/><stop offset="1" stop-color="#9f89ff"/></linearGradient>
+<linearGradient id="ice" x2=".78" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#d6ddff"/></linearGradient>
+<linearGradient id="bolt" x2=".5" y2="1"><stop stop-color="#ffdf79"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient>
+<radialGradient id="floor"><stop stop-color="#5140c3" stop-opacity=".35"/><stop offset="1" stop-color="#675bca" stop-opacity="0"/></radialGradient>
+<filter id="shade" x="-60%" y="-60%" width="230%" height="240%"><feDropShadow dx="1" dy="7" stdDeviation="7" flood-color="#342299" flood-opacity=".22"/></filter>
+<g id="tile"><rect x="-32" y="-28" width="64" height="64" rx="16" fill="#a7ace9"/><rect x="-32" y="-32" width="64" height="64" rx="16" fill="url(#ice)" stroke="white" stroke-width="2.5"/></g>
+<path id="spark" d="M0-24Q3-3 21 0Q3 3 0 24Q-3 3-21 0Q-3-3 0-24Z"/>
+</defs>
+<ellipse cx="258" cy="211" rx="177" ry="32" fill="url(#floor)"/>
+<g fill="none" stroke="white" stroke-width="1.4"><ellipse cx="247" cy="137" rx="229" ry="55" transform="rotate(-16 247 137)" opacity=".8"/><ellipse cx="247" cy="137" rx="193" ry="86" transform="rotate(12 247 137)" stroke-dasharray="4 6" opacity=".68"/></g>
+<circle cx="75" cy="198" r="6" fill="#9581fc"/><circle cx="428" cy="71" r="5" fill="#fff"/>
+<path d="m143 106 82-35q8-4 17-1l118 32q11 3 11 13v48q0 10-9 14l-76 38q-8 4-17 1l-119-38q-12-4-12-14v-48q0-7 5-10" fill="url(#side)"/>
+<path d="m148 110 82-35 128 34-84 40Z" fill="#5844d2" stroke="#bcb1ff" stroke-width="6" stroke-linejoin="round"/>
+<g filter="url(#shade)">
+<g transform="translate(203 93) rotate(-14)"><use href="#tile"/><path d="M-19-4q0-14 18-14h4q17 0 17 16T1 13H-4l-11 7 1-12q-5-4-5-12" fill="#6a56ee"/><path d="M-8-2H9" stroke="white" stroke-width="5" stroke-linecap="round" stroke-dasharray=".2 8"/></g>
+<g transform="translate(274 60) rotate(12) scale(.9)"><use href="#tile"/><rect x="-20" y="-16" width="40" height="32" rx="6" fill="#5aa6ff"/><circle cx="10" cy="-6" r="4.3" fill="#fff"/><path d="m-17 10 10-13L3 8 8 4 17 13H-17Z" fill="white"/></g>
+<g transform="translate(316 109) rotate(15)"><use href="#tile"/><path d="m-12-9-10 9 10 9M12-9l10 9-10 9M4-15l-8 30" fill="none" stroke="#5340d9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<path d="m138 114 127 34q10 4 19-1l87-36v51q0 11-9 15l-76 38q-8 4-17 1l-119-38q-12-4-12-14Z" fill="url(#front)"/>
+<path d="m280 149 90-37v51q0 10-9 14l-76 38-5 2Z" fill="url(#side)"/>
+<path d="m139 112 129 35q8 2 15-1l87-36" fill="none" stroke="#d2caff" stroke-width="5" stroke-linecap="round"/>
+<path d="M280 151v65" stroke="#a297ff" stroke-width="2"/>
+<path d="m142 130 122 34" fill="none" stroke="#cec5ff" stroke-width="1.5" opacity=".65"/>
+<use href="#spark" transform="translate(208 164) skewY(16) scale(.95 .85)" fill="#fff"/>
+<use href="#spark" transform="translate(229 157) scale(.34)" fill="#fff"/>
+<use href="#spark" transform="translate(124 64) scale(.74)" fill="#9581ff"/>
+<use href="#spark" transform="translate(394 175) scale(.57)" fill="#fff"/>
+<path d="m386 37-24 31 13 1-8 20 32-33-15 1 10-18Z" fill="url(#bolt)" stroke="#fff4ba" stroke-width="2.3" stroke-linejoin="round" transform="rotate(8 380 60)"/>
+<circle cx="87" cy="121" r="11" stroke="#8bb9ff" stroke-width="6" fill="none"/>
+<circle cx="437" cy="132" r="9" fill="url(#ice)" stroke="#fff" stroke-width="2"/>
+</svg>
+<h1>今天想用 <span>AI</span> 做什么？</h1>
+<p class="lead">从对话到创作，探索 20 款实用工具</p>
+<div class="query line" role="search">
+<svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.7" cy="10.7" r="7.6"/><path d="m16.5 16.5 5 5"/></svg>
+<input id="query" type="search" autocomplete="off" aria-label="按工具名称或用途搜索" placeholder="搜名称或用途，如生成图片">
+<kbd aria-hidden="true">/</kbd><button id="clear" aria-label="清空搜索词" hidden></button></div>
+</section>
+<nav aria-label="工具分类" id="filters"></nav>
+<div class="heading line">
+<h2 class="line" aria-live="polite" aria-atomic="true"><span id="summary">全部工具</span><span id="amount">20</span></h2>
+<div class="line view" role="group" aria-label="切换布局">
+<button id="grid" aria-label="网格视图" title="网格视图" aria-pressed="true"></button>
+<button id="list" aria-label="列表视图" title="列表视图" aria-pressed="false"></button>
+</div></div>
+<div id="tools" class="tools"></div>
+<section id="empty" hidden><h3>没有找到匹配的工具</h3><p>换个关键词，或查看全部分类。</p><button id="reset">重置筛选</button></section>
+<noscript>请启用 JavaScript 以浏览和搜索工具。</noscript>
+<footer class="line"><span>我的 AI 工具箱</span><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>
+const categories=['全部','AI 对话','AI 绘画','AI 视频','AI 编程','AI 自动化','GitHub 精选'];
+// 每行依次填分类编号、名称、功能、网址、搜索别名和图标编号。
+const tools=[
+[1,'ChatGPT','对话写作，整理资料与想法','https://chatgpt.com/','聊天 翻译 文案 总结 OpenAI',0],
+[1,'DeepSeek','拆解复杂问题，梳理推理步骤','https://chat.deepseek.com/','深度求索 解题 数学 聊天',1],
+[1,'Claude','阅读长文，提炼关键信息','https://claude.ai/','写作 文档 总结 聊天 Anthropic',2],
+[1,'Gemini','结合图片与文字回答问题','https://gemini.google.com/','聊天 多模态 识图 谷歌 Google',3],
+[2,'Midjourney','用提示词创作风格化图像','https://www.midjourney.com/','画图 文生图 生成图片 生成图像 MJ',4],
+[2,'Adobe Firefly','生成图片，填充或替换局部内容','https://firefly.adobe.com/','修图 文生图 图像 扩图 画图',5],
+[2,'即梦 AI','用中文描述生成插画和海报','https://jimeng.jianying.com/','生成图片 文生图 图像 绘图 画图 Jimeng',6],
+[3,'可灵 AI','将静态图片变成动态视频','https://klingai.kuaishou.com/','图生视频 生成视频 视频生成 动画 Kling',7],
+[3,'Runway','生成和编辑视频镜头','https://runway.com/','图生视频 生成视频 视频生成 视频剪辑',8],
+[3,'剪映','剪辑视频，自动生成字幕','https://www.jianying.com/web','视频剪辑 字幕识别 剪片 Jianying',9],
+[4,'Cursor','用自然语言修改项目代码','https://cursor.com/','编辑器 写代码 开发 IDE',10],
+[4,'GitHub Copilot','补全代码，审查项目改动','https://github.com/features/copilot','写代码 代码补全 代码审查 开发',11],
+[4,'Claude Code','在终端分析项目并修改代码','https://claude.com/product/claude-code','写代码 命令行 开发 CLI',12],
+[5,'n8n','连接接口与模型，编排工作流','https://n8n.io/','自动化流程 API 智能体 Agent',13],
+[5,'Zapier','让多个应用按条件自动执行任务','https://zapier.com/','工作流 应用集成 触发器',14],
+[5,'Make','拖拽模块，搭建多分支流程','https://www.make.com/','工作流 无代码 可视化',15],
+[6,'Dify','用自己的知识库搭建问答应用','https://github.com/langgenius/dify','开源 工作流 RAG 智能体',16],
+[6,'Ollama','在本地运行大语言模型','https://github.com/ollama/ollama','开源 本地部署 LLM 大模型',17],
+[6,'ComfyUI','用节点编排图像生成流程','https://github.com/Comfy-Org/ComfyUI','开源 生成图片 工作流 AI绘画 文生图 画图',18],
+[6,'Open WebUI','搭建连接多种模型的聊天界面','https://github.com/open-webui/open-webui','开源 对话 自托管 本地部署',19]
+];
+const $=id=>document.getElementById(id);
+const path=(d,size=18)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+const icons=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M3 6q0-3 3-3h12q3 0 3 3v9q0 3-3 3H9l-6 4zM8 9h8m-8 4h5','M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3M3 17l6-6 5 5 2-2 5 5M15 8h.1v.1H15z','M5 5h9q2 0 2 2v10q0 2-2 2H5q-3 0-3-3V8q0-3 3-3M16 10l6-4v12l-6-4','M7 7l-5 5 5 5m10-10 5 5-5 5M14 3l-4 18','M13 2 4 14h7l-1 8 10-13h-8z','M7 12v9l5-3 5 3v-9M18 8a6 6 0 1 1-12 0 6 6 0 1 1 12 0'];
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const stroke=(d,c='#171923',w=3)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const star=rep(12,i=>'<path transform="rotate('+(i*30)+' 24 24)" d="M22 25l.3-17 4-.7-1 18Z"/>');
+const symbols=[
+['#121619','<g fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.1">'+rep(6,i=>'<path transform="rotate('+(i*60)+' 24 24)" d="M19 27V16l8.5-5A9 9 0 0 1 41 20" transform-origin="0 0"/>')+'</g>'],
+['#fff','<path fill="#4b6aff" d="M4 24Q9 9 20 16q12 14 16 5c-6 1-8-5-6-9q4 0 7 4 3-4 8-4 0 10-6 12Q33 45 15 34 4 28 4 24"/><path fill="white" d="M9 22q5-6 14 5l7 5q-6 1-13-5-5-4-8-5"/><circle cx="18" cy="21" r="1.4" fill="white"/>'],
+['#da7756','<g fill="#fff">'+star+'</g>'],
+['#fff','<linearGradient id="gem" x2=".8" y2="1"><stop stop-color="#ef655a"/><stop offset=".4" stop-color="#8972ef"/><stop offset=".72" stop-color="#3883fc"/><stop offset="1" stop-color="#41d5b4"/></linearGradient><path fill="url(#gem)" d="M24 3Q26 21 45 24Q26 27 24 45Q21 27 3 24Q21 21 24 3Z"/>'],
+['#fff',stroke('M7 31h34q-7 8-18 6L7 31ZM23 30q3-13-9-22 16 8 17 22M21 28H10q8-8 4-16M33 28h6q-3-9-13-14M5 39q4-3 8 0t8 0 8 0 8 0 7 0','#242632',1.6)],
+['#f83c25','<path fill="white" d="M9 37 20 10h9l10 27H29l-2-5h-7l3-7h2l-1-4-6 16Z"/>'],
+['#141821','<linearGradient id="jim"><stop stop-color="#2cffda"/><stop offset="1" stop-color="#7facff"/></linearGradient>'+stroke('M10 29Q5 13 18 12q9 0 19 16 4 9-6 9T14 23Q11 15 22 11t14 3q5 11-8 17t-18-2','url(#jim)',3.4)],
+['#111826','<linearGradient id="kling"><stop stop-color="#2da7ff"/><stop offset="1" stop-color="#5df7b9"/></linearGradient>'+rep(3,i=>'<ellipse cx="24" cy="24" rx="18" ry="8" transform="rotate('+(i*60+15)+' 24 24)" stroke="url(#kling)" stroke-width="3" fill="none"/>')],
+['#131313',stroke('M11 37V13h17a8 8 0 0 1 0 16h-7l10 9M18 37V20h10','#fff',4)],
+['#fff',stroke('M8 8l32 22v5H8v-5l32-17H8v5l32 22','#111',3.4)],
+['#191a1e','<path d="M24 5 41 15 24 25 7 15" fill="#fff"/><path d="M7 15 24 25v18L7 33" fill="#bbbcc3"/><path d="M41 15 24 25v18l17-10" fill="#73757e"/><path d="m7 15 26 5-9 23V25" fill="#131313"/>'],
+['#fff','<path d="M7 24q0-15 17-15t17 15l3 3v8Q32 43 24 42T4 35v-8Z" fill="#1c2231"/><path d="M9 26q4 0 15-4 11 4 15 4v8q-16 9-30 0Z" fill="#fff"/>'+stroke('M18 28v4m12-4v4')+stroke('M10 20q1-9 10-6l1 6Q10 25 10 20Zm28 0q-1-9-10-6l-1 6q11 5 11 0Z','#fff',2)],
+['#251f1c','<path d="M10 14H38V20H42V28H38V34H34V39H30V34H18V39H14V34H10V28H6V20H10Z" fill="#f39a78"/><path d="M16 20h3v7h-3zm13 0h3v7h-3z"/>'],
+['#fff',stroke('M11 24h13q3 0 5-6t6-6M27 23q2 9 8 9','#f15173',2.8)+[[8,24],[20,24],[38,12],[38,32]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="white" stroke="#f15173" stroke-width="2.8"/>').join('')],
+['#ff5100','<g fill="white">'+rep(3,i=>'<rect x="6" y="21" width="36" height="6" transform="rotate('+(i*60)+' 24 24)"/>')+'</g><rect x="21" y="21" width="6" height="6" fill="#ff5100"/>'],
+['#fff','<path fill="#ff1db7" d="m4 31 9-20 8 4-9 20Z"/><path fill="#bc21ec" d="m17 34 6-22 8 2-6 22Z"/><path fill="#7318ed" d="M34 12h9v23h-9Z"/>'],
+['#2b60ee','<path d="M9 10Q28 7 29 25Q32 13 41 14L32 35 12 28ZM13 31l14 6-14 3Z" fill="#fff"/>'],
+['#fff',stroke('M14 23q-4-9 0-16 4-4 6 8h8q2-12 6-8 4 7 0 16 4 4 4 9 0 10-14 10T10 32q0-5 4-9M17 26h1m12 0h1m-12 9q0-8 5-8t5 8M22 32l2 2 2-2','#181818',2)],
+['#202238','<path fill="#9fff49" d="M7 13 14 6h24l-5 9H17v18h20l-5 9H14l-7-7Z"/><path fill="#49bfff" d="M22 20h20l-6 9H17Z"/>'],
+['#111','<circle fill="#fff" cx="20" cy="24" r="13"/><rect fill="#fff" x="36" y="11" width="5" height="26" rx="2.5"/>']
+];
+const badge=i=>'<span class="logo" style="background:'+symbols[i][0]+'"><svg aria-hidden="true" viewBox="0 0 48 48">'+symbols[i][1]+'</svg></span>';
+let category=0;
+const query=$('query'),output=$('tools');
+function render(){
+ const text=query.value.trim().toLowerCase();
+ const matches=tools.filter(([kind,name,desc,url,tags])=>(!category||kind===category)&&text.split(/\s+/).every(w=>[name,desc,tags,categories[kind]].join(' ').toLowerCase().includes(w)));
+ $('filters').querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===category)));
+ $('amount').textContent=matches.length;
+ $('summary').textContent=text?'搜索结果':category?categories[category]:'全部工具';
+ $('clear').hidden=!query.value;
+ document.querySelector('kbd').hidden=!!query.value;
+ $('empty').hidden=matches.length>0;
+ output.innerHTML=matches.map(([kind,name,desc,url,tags,i])=>'<a class="card" target="_blank" rel="noopener noreferrer" href="'+url+'" aria-label="'+name+'，'+desc+'，在新标签页打开">'+badge(i)+'<div class="name"><h3>'+name+'</h3><span class="tag">'+categories[kind]+'</span></div><span class="open">'+path('M5 19 19 5M6 5h13v13',17)+'</span><p>'+desc+'</p></a>').join('');
+}
+categories.forEach((name,i)=>{
+ const button=document.createElement('button');
+ button.innerHTML=path(icons[i],17)+name;
+ button.onclick=()=>{category=i;render()};
+ $('filters').append(button);
+});
+$('grid').innerHTML=path(icons[0],16);
+$('list').innerHTML=path('M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13');
+['grid','list'].forEach((id,i)=>$(id).onclick=()=>{
+ output.classList.toggle('list',!!i);
+ $('grid').setAttribute('aria-pressed',String(!i));
+ $('list').setAttribute('aria-pressed',String(!!i));
+});
+const moon='M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z';
+const sun='M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1';
+$('mode').innerHTML=path(moon,19);
+$('mode').onclick=()=>{
+ const dark=document.documentElement.classList.toggle('dark');
+ $('mode').innerHTML=path(dark?sun:moon,19);
+ $('mode').setAttribute('aria-label',dark?'切换到浅色模式':'切换到深色模式');
+};
+$('clear').innerHTML=path('M6 6l12 12M6 18 18 6');
+function clearQuery(){query.value='';render();query.focus()}
+$('reset').onclick=()=>{category=0;clearQuery()};
+$('clear').onclick=clearQuery;
+query.oninput=render;
+document.addEventListener('keydown',event=>{
+ if(event.isComposing||event.metaKey||event.ctrlKey||event.altKey)return;
+ if(event.key==='/'&&document.activeElement!==query){event.preventDefault();query.focus()}
+ if(event.key==='Escape'&&document.activeElement===query)clearQuery();
+});
+render();
+</script>
+</body>
+</html>
